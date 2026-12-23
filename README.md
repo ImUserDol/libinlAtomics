@@ -416,3 +416,24 @@ Without LSE, the LL/SC branch additionally saves `x21`–`x23`, but only on its 
 This is a synthetic example: in ordinary code the gain depends on how many values the compiler has to carry across the atomic operation. The gain can also be larger when values in the `v` registers (used for float/double/SIMD) are live across the atomic builtin.
 
 This matters most for 128-bit NEON values: AAPCS64 preserves only the low 64 bits of v8–v15 across a call, so a live 128-bit vector cannot stay in any register across bl and has to be spilled.
+
+
+All tests were conducted on:
+```
+aarch64-linux-gnu-gcc (GCC) 16.2.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
+
+The behavior has also been confirmed on clang:
+```
+clang version 23.1.7
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+```
+
+I should mention that even if clang/gcc release an update in the near future that causes
+the compiler to start using the atomic function call contract, or if the function calls themselves disappear entirely,
+this will not fix the problem on all older compilers; libinlAtomics, however, will fix it.

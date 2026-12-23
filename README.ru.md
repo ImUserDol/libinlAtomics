@@ -417,3 +417,24 @@ int main(void) {
 
 Для SIMD атомарный билтин посредине SIMD интринсиков с использованием Neon означает большую потерю производительности так-как v регистр придется сливать в стек полностью.
 Для более полной картины потери производительности нужно смотреть ассемблер.
+
+
+Все тесты проводились на:
+```
+aarch64-linux-gnu-gcc (GCC) 16.2.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
+
+Также поведение подтверждено на clang:
+```
+clang version 23.1.7
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+```
+
+Упомяну, что даже если в ближайшее время clang/gcc выпустят обновление из-за которого
+компилятор начнет пользоваться контрактом атомарных билтинов функций, или сам вызов функций полностью исчезнет
+то это не исправит проблему на всех старых компиляторах, libinlAtomics же исправит.
