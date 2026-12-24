@@ -3,7 +3,21 @@
 //
 #include "libinlAtomics.h"
 
-#if ((defined(__aarch64__) && !defined(__ARM_FEATURE_ATOMICS)) && !defined(__SANITIZE_THREAD__)) && defined(__linux__) && defined(__GNUC__)
+#ifdef __has_feature
+    #define UnderTSANFeature (__has_feature(thread_sanitizer))
+#else
+    #define UnderTSANFeature (0)
+#endif
+
+
+#if (defined(__SANITIZE_THREAD__) | UnderTSANFeature)
+#define UnderTSAN (1)
+#else
+#define UnderTSAN (0)
+#endif
+
+
+#if ((defined(__aarch64__) && !defined(__ARM_FEATURE_ATOMICS)) && !UnderTSAN ) && defined(__linux__) && defined(__GNUC__)
 
 #ifdef __has_include
     #if __has_include(<sys/auxv.h>)
